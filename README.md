@@ -14,7 +14,7 @@ When I'm not training models, you'll find me leading technical ops for college f
 
 ## Currently
 
-- 🔭 **Building** [Vinayak & Varghese Architecture](https://vinayakandvarghese.com/) — private client project (Next.js, Sanity CMS, Framer Motion)
+- 📡 **Running** [Job Radar](https://github.com/akhil-sajan-mathew/job-radar-agent) — an LLM pipeline that finds, filters and scores job postings every 2 hours and sends matches to Telegram
 - 🧠 **Researching** [ManTacAi](https://github.com/akhil-sajan-mathew/ManTacAi) — forensic NLP with fine-tuned BERT & DistilRoBERTa
 - 🌾 **Building** [Krishi RAG](https://github.com/akhil-sajan-mathew/krishi-rag) — answers farmers' questions in English and Hindi from official PDFs, with page citations
 - 🌱 **Learning** model deployment pipelines and Three.js
@@ -53,14 +53,28 @@ A question-answering app for Indian farmers in English and Hindi. It answers onl
 
 ---
 
+### Job Radar — LLM Job-Matching Pipeline
+**LLM engineering** · Python · Gemini API · SQLite · GitHub Actions · Cloudflare Workers
+
+A pipeline I use every day: it collects postings from 25+ company career boards, a jobs API and alert emails, removes duplicates, senior roles and paid-course scams in code, scores the rest against my resume with Gemini, and sends the matches to Telegram.
+
+- Runs every **2 hours** via GitHub Actions, started by a Cloudflare Worker that also answers Telegram commands in about a minute
+- Stays within free-tier limits: daily request budget, fallback model, every quota-limited API call counted before it's made
+- Prompt-injection filtering, cover notes from a draft-review loop whose code checks every fact, **116** automated tests
+
+[![Source code](https://img.shields.io/badge/Source_Code-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/akhil-sajan-mathew/job-radar-agent)
+
+---
+
 ### ManTacAi — Forensic AI System
 **Forensic NLP** · Python · PyTorch · BERT · DistilRoBERTa
 
 Engineered a forensic NLP pipeline to detect psychological manipulation in conversational text.
 
-- **96.80%** test accuracy · **96.71%** overall F1-score
-- **0.99** F1 for Gaslighting · **1.00** for Coercive Control
-- **98.5%** reliability for emergency threat identification
+- Fine-tuned DistilRoBERTa on nearly **10,000** examples across **18** manipulation tactics
+- **94.3%** accuracy · **0.94** weighted F1 on a held-out test set
+- **0.99** F1 on emergency (self-harm and violence) messages · **1.00** on coercive control
+- Embedding-based detection of coded threats, a context engine that tracks the cycle of abuse, and Word/PDF evidence reports
 
 [![Source code](https://img.shields.io/badge/Source_Code-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/akhil-sajan-mathew/ManTacAi)
 
@@ -69,10 +83,11 @@ Engineered a forensic NLP pipeline to detect psychological manipulation in conve
 ### SeismicQuake — Earthquake Wave Classifier
 **Team project** · Python · TensorFlow · Scikit-learn · Pandas
 
-ML classifier for early earthquake detection from seismic waveforms. **YIP 7.0 District Winner.**
+Deep learning models for early earthquake detection from seismic waveforms. **YIP 7.0 District Winner.**
 
-- **98.68%** classification accuracy on **1.2M** data points
-- Feature engineering to isolate P-wave and S-wave anomalies from background noise
+- Trained on **1.2M+** seismic traces from the Stanford Earthquake Dataset (STEAD)
+- Earthquake detection **96.8%** accuracy (AUC 0.996) · P/S/surface wave classification **99.7%**
+- Magnitude estimated from the first 4 seconds of the P-wave, within ±1.0 for **93%** of events
 
 *My role: ML pipeline, feature engineering, and model evaluation*
 
@@ -83,17 +98,15 @@ ML classifier for early earthquake detection from seismic waveforms. **YIP 7.0 D
 ### Vinayak & Varghese Architecture Platform
 **Private client project** · Next.js · Tailwind CSS · Framer Motion · Sanity CMS
 
-Production architecture firm website with dynamic project galleries, Portable Text rendering, embedded Sanity Studio, and SMTP contact form delivery.
+Delivered a production website for an architecture firm (Feb - May 2026): animated project galleries, Portable Text rendering, an embedded Sanity Studio so the firm edits its own content (migrated from Grav CMS), and an SMTP contact form.
 
-*Full codebase is private — the live site demonstrates production full-stack delivery*
-
-[![Live site](https://img.shields.io/badge/Live_Site-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vinayakandvarghese.com/)
+*Client project: the codebase is private. Screenshots and a walkthrough are available on request.*
 
 ## Leadership
 
 | Role | Event | When |
 |------|-------|------|
-| Head Technical Coordinator | Swastika Tech Fest — MBCCET Peermade | Jan – Feb 2026 |
+| Head Technical Coordinator | College Tech Fest — MBCCET Peermade | Jan – Feb 2026 |
 | Organizing Core Committee | HashItUp Hackathon (24hr national) — MBCCET | Jun – Sep 2025 |
 
 ## GitHub stats
